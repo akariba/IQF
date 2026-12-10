@@ -1,1 +1,47 @@
-I’m also fully aware that this work needs to remain aligned with you, and I have no intention of progressing anything outside that alignment. Victor and I both acknowledge the importance of keeping you involved in the scope and direction of the work.
+Let’s work through the shock-calibration files step by step in this chat.
+
+The files are in the folder ending in:
+fs_CCR_Agent\data\ts
+
+Use your existing tools. For now, keep the checks read-only and return the results directly in chat.
+
+1. CHECK FILE ACCESS
+
+Resolve and show the actual folder path. Confirm whether you can open each of these files:
+- 20251205 MPOR Scalar Summary V8.xlsx
+- Emerging_Market_Main_Stock_Indices.xlsx
+- 229495 MPOR Scalar MDDT V1.9.pdf
+- CCR BAU Scenario Shocks Summary Nov 30 2026.pptx
+
+For the PDF and PowerPoint, reading the first page or slide is enough for this access check. Report any access or parsing problem precisely.
+
+2. SMALL MPOR LOOKUP TEST
+
+Open the MPOR workbook and find the ten-day scalar for a German-equity downward/sell-off shock.
+
+Show:
+- Worksheet name
+- Matched row and column labels
+- Cell address
+- Actual stored value and displayed percentage
+
+Read the value from the workbook. If the correct table or cell is ambiguous, explain the ambiguity rather than selecting a value silently.
+
+3. SMALL HISTORICAL-DATA TEST
+
+Open Emerging_Market_Main_Stock_Indices.xlsx.
+
+Show the worksheet names, then inspect one identifiable index series. Return:
+- Index name or ticker
+- Relevant column headers
+- Three actual dated observations
+- Anything unclear about the values or units
+
+Do not assume the series starts in 1990 or that the values are prices rather than returns.
+
+Finish with a short summary:
+- What you successfully read
+- What is missing or unclear
+- The single next small calculation we can test with these inputs
+
+Keep the response concise. No new skills, code changes, reports or full pipeline yet.
