@@ -1,24 +1,28 @@
-Let’s perform one small calculation and return the result here in chat.
+The arithmetic is correct. First correct the presentation:
+- Keep the decimal result at full precision.
+- Display the percentage rounded to two decimal places.
+- Do not write "-0.13 = -13.48%".
 
-Use a hypothetical full-year German-equity sell-off shock of -40%.
+Now perform one small reconciliation using:
+CCR BAU Scenario Shocks Summary Nov 30 2026.pptx
 
-1. Re-read the ten-day scalar from:
-   Workbook: 20251205 MPOR Scalar Summary V8.xlsx
-   Worksheet: Equity Scalars Doc
-   Cell: H17
+Find one negative German-equity shock for the same named scenario in both:
+- The full-year scenario table
+- The ten-day scenario table
 
-2. Use the actual stored multiplier at full precision, rather than the rounded 34% display.
+If a matching pair exists:
+1. Read the full-year scenario shock from the presentation. Do not substitute the historical 1Y return from the scalar workbook.
+2. Apply the full-precision Germany ten-day multiplier from Equity Scalars Doc!H17.
+3. Show one compact table containing:
+   - Scenario name
+   - Full-year source slide and shock
+   - Scalar source cell and multiplier
+   - Calculated ten-day shock
+   - Ten-day source slide and published shock
+   - Difference in percentage points
 
-3. Calculate using your calculation tool or Python:
-   ten_day_shock = -0.40 × scalar
+Note the displayed precision of the presentation values. If there is a discrepancy, report it without changing inputs to force agreement.
 
-4. Show the source cell, input, multiplier, calculation and result:
-   - As a decimal
-   - As a percentage
-   - Rounded to two decimal places
+If the presentation does not contain a clearly matched German-equity pair, say what is missing and stop this check. Do not substitute another country or scenario silently.
 
-For context, Victor explicitly identified Germany’s row as the downward-shock example during our walkthrough. Attribute that interpretation to his explanation; the worksheet itself did not contain an explicit sell-off label.
-
-Keep -40% clearly labelled as a hypothetical test input. Do not substitute the historical one-year return from E17.
-
-Return this calculation only in chat. No files or implementation changes.
+Return this single comparison in chat. No files or implementation changes.
