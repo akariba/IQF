@@ -1,28 +1,32 @@
-The arithmetic is correct. First correct the presentation:
-- Keep the decimal result at full precision.
-- Display the percentage rounded to two decimal places.
-- Do not write "-0.13 = -13.48%".
+Continue the same reconciliation using the GBP FX example that Victor discussed.
 
-Now perform one small reconciliation using:
+Use the 2008 historical scenario in:
 CCR BAU Scenario Shocks Summary Nov 30 2026.pptx
 
-Find one negative German-equity shock for the same named scenario in both:
-- The full-year scenario table
-- The ten-day scenario table
+1. Locate the GBP FX shock in the full-year and ten-day tables for that same scenario.
+   Show the slide numbers, row/column labels and actual signed values.
+   Preserve any negative signs represented by parentheses.
 
-If a matching pair exists:
-1. Read the full-year scenario shock from the presentation. Do not substitute the historical 1Y return from the scalar workbook.
-2. Apply the full-precision Germany ten-day multiplier from Equity Scalars Doc!H17.
-3. Show one compact table containing:
-   - Scenario name
-   - Full-year source slide and shock
-   - Scalar source cell and multiplier
-   - Calculated ten-day shock
-   - Ten-day source slide and published shock
-   - Difference in percentage points
+2. In 20251205 MPOR Scalar Summary V8.xlsx, locate the corresponding GBP ten-day FX scalar.
+   Confirm that the FX quotation convention and direction match the scenario.
+   Select the appropriate ascending/descending table from the source evidence.
+   Show the worksheet, cell and full-precision scalar.
 
-Note the displayed precision of the presentation values. If there is a discrepancy, report it without changing inputs to force agreement.
+3. Calculate:
+   full-year scenario shock × ten-day scalar
 
-If the presentation does not contain a clearly matched German-equity pair, say what is missing and stop this check. Do not substitute another country or scenario silently.
+Return one compact comparison:
+- Full-year shock
+- Applied scalar
+- Calculated ten-day shock
+- Published ten-day shock
+- Difference in percentage points
+- Source locations
 
-Return this single comparison in chat. No files or implementation changes.
+Read the numbers from the files. Do not assume the approximate figures mentioned in the discussion.
+
+Account for the presentation’s displayed precision when assessing agreement. Report any remaining discrepancy without adjusting inputs to force a match.
+
+If the pair or quotation convention cannot be established, state the specific missing information.
+
+Keep everything in chat. No code changes or output files.
