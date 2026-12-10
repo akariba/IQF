@@ -1,47 +1,24 @@
-Let’s work through the shock-calibration files step by step in this chat.
+Let’s perform one small calculation and return the result here in chat.
 
-The files are in the folder ending in:
-fs_CCR_Agent\data\ts
+Use a hypothetical full-year German-equity sell-off shock of -40%.
 
-Use your existing tools. For now, keep the checks read-only and return the results directly in chat.
+1. Re-read the ten-day scalar from:
+   Workbook: 20251205 MPOR Scalar Summary V8.xlsx
+   Worksheet: Equity Scalars Doc
+   Cell: H17
 
-1. CHECK FILE ACCESS
+2. Use the actual stored multiplier at full precision, rather than the rounded 34% display.
 
-Resolve and show the actual folder path. Confirm whether you can open each of these files:
-- 20251205 MPOR Scalar Summary V8.xlsx
-- Emerging_Market_Main_Stock_Indices.xlsx
-- 229495 MPOR Scalar MDDT V1.9.pdf
-- CCR BAU Scenario Shocks Summary Nov 30 2026.pptx
+3. Calculate using your calculation tool or Python:
+   ten_day_shock = -0.40 × scalar
 
-For the PDF and PowerPoint, reading the first page or slide is enough for this access check. Report any access or parsing problem precisely.
+4. Show the source cell, input, multiplier, calculation and result:
+   - As a decimal
+   - As a percentage
+   - Rounded to two decimal places
 
-2. SMALL MPOR LOOKUP TEST
+For context, Victor explicitly identified Germany’s row as the downward-shock example during our walkthrough. Attribute that interpretation to his explanation; the worksheet itself did not contain an explicit sell-off label.
 
-Open the MPOR workbook and find the ten-day scalar for a German-equity downward/sell-off shock.
+Keep -40% clearly labelled as a hypothetical test input. Do not substitute the historical one-year return from E17.
 
-Show:
-- Worksheet name
-- Matched row and column labels
-- Cell address
-- Actual stored value and displayed percentage
-
-Read the value from the workbook. If the correct table or cell is ambiguous, explain the ambiguity rather than selecting a value silently.
-
-3. SMALL HISTORICAL-DATA TEST
-
-Open Emerging_Market_Main_Stock_Indices.xlsx.
-
-Show the worksheet names, then inspect one identifiable index series. Return:
-- Index name or ticker
-- Relevant column headers
-- Three actual dated observations
-- Anything unclear about the values or units
-
-Do not assume the series starts in 1990 or that the values are prices rather than returns.
-
-Finish with a short summary:
-- What you successfully read
-- What is missing or unclear
-- The single next small calculation we can test with these inputs
-
-Keep the response concise. No new skills, code changes, reports or full pipeline yet.
+Return this calculation only in chat. No files or implementation changes.
