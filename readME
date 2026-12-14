@@ -1,114 +1,46 @@
-Continue from the completed reconciliation.
+Stop the previous Phase 2 instructions.
 
-PHASE 2 — DATA CONFLICT INVESTIGATION AND
-CANONICAL DATASET PREPARATION
+I ONLY want to clean up the existing @data/ts folder.
 
-The previous reconciliation identified:
+Do not create DuckDB, Parquet, databases, analytical
+pipelines or additional reports.
 
-- 9 content-equivalent workbook groups
-- 84,867 identical observations
-- 9,845 conflicting observations
-- 4 error-bearing workbooks
+Perform the following:
 
-Investigate these findings using the existing
-reconciliation reports and original source files.
+1. Use the existing reconciliation results and the
+   28 previously extracted archive members.
 
-1. WORKBOOK DUPLICATES
+2. Compare the extracted files against all existing
+   files inside @data/ts.
 
-List all nine equivalent workbook groups.
+3. Copy any genuinely missing and unique source
+   files into @data/ts.
 
-For each group show:
-- Filenames and locations
-- Source archive
-- Equivalent and differing content
-- Recommended canonical workbook
-- Reason for selection
+4. Keep only one copy of each confirmed duplicate file.
 
-Determine whether duplicate counts arise from comparing
-the extracted archives against existing files.
+5. Move the two original ZIP archives and confirmed
+   redundant copies into a recoverable archive folder
+   OUTSIDE @data/ts.
 
-2. INVESTIGATE ALL 9,845 CONFLICTS
+6. Preserve different versions where their contents
+   differ. Report them for my review.
 
-Break down conflicts by:
+7. Do not modify Excel contents, remove observations,
+   merge workbooks or change any skill implementation.
 
-- Source workbook and worksheet
-- Risk-factor family
-- Instrument or ticker
-- Currency
-- Tenor
-- Observation date
-- Field and quote convention
-- Original and alternative values
-- Absolute and relative difference where meaningful
+8. Preserve the existing working MPOR workbook and
+   its current location.
 
-Verify the business keys used in the original comparison.
+9. Keep the existing folder structure flat.
 
-Determine whether conflicts arise from:
-- Incorrect matching keys
-- Different instruments
-- Different market data providers
-- Different historical snapshots
-- Different units or quotation conventions
-- Rounding differences
-- Genuine contradictory market observations
+10. Verify the final folder and show me:
+    - Final list of filenames
+    - Number of files added
+    - Number of duplicates removed
+    - Number of ZIP files archived
+    - Any unresolved file conflicts
 
-Show representative examples from every category.
+Do not permanently delete anything.
 
-3. INVESTIGATE EXCEL ERRORS
-
-Identify the four affected workbooks.
-
-Report the worksheet, cell, error type, frequency,
-affected risk factors and historical coverage.
-
-Determine whether errors affect usable calibration data
-or only supplementary calculations.
-
-4. BUILD A CLEAN CANONICAL DATASET
-
-Create a separate curated dataset using Parquet and
-DuckDB where supported by the existing environment.
-
-- Preserve original files unchanged.
-- Include unique data recovered from both ZIP archives.
-- Deduplicate genuinely identical observations.
-- Preserve source-to-observation lineage.
-- Exclude unresolved conflicting observations from
-  calibration-ready data and retain them separately.
-- Do not arbitrarily choose between conflicting values.
-- Do not forward-fill, interpolate or replace errors
-  with zero.
-
-5. PRODUCE A DATA READINESS MATRIX
-
-For each risk-factor family report:
-
-- Available instruments
-- Historical start/end dates
-- Observation frequency
-- Valid observations
-- Duplicate observations
-- Missing observations
-- Unresolved conflicts
-- Readiness for historical shock calibration
-
-Classify each dataset as:
-READY / PARTIALLY READY / BLOCKED
-
-6. RECONCILE THE FINAL COUNTS
-
-Demonstrate that every original observation is
-accounted for, with no silent data loss.
-
-Verify that the curated dataset contains no repeated
-business keys or unresolved conflicting values among
-calibration-ready records.
-
-Return a concise executive summary and detailed
-supporting reports.
-
-Do not modify the existing MPOR skill.
-Do not deploy to the team agent.
-Do not start calculating VaR or ES yet.
-
-Complete the investigation and dataset preparation.
+Execute the physical folder cleanup now.
+Do not proceed to any other development task.
