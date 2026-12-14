@@ -1,40 +1,57 @@
-The next task is to inspect the existing CCR agent for an MPOR or
-shock-calibration skill.
+The inspection is complete. Proceed with the smallest implementation
+step: restore workbook access for the existing /mpor-scale skill.
 
-You have already checked the Excel and PDF. Now complete the skill
-inspection below. This is read-only; return the findings in chat.
+1. Copy the exact supplied workbook from:
 
-1. Locate the active CCR application, its configured skill directories,
-   command registry and relevant calculation handlers.
+C:\Users\ak54743\Downloads\GCM_GML_OOD_notebook_runs\OneDrive_2_12-14-2026\20251205 MPOR Scalar Summary V8.xlsx
 
-2. Search the active project and configured skill locations for:
-   MPOR, mpor-scale, mpor_demo, scalar, shock calibration, German equity.
+to the location already expected by the skill:
 
-3. For each relevant match, inspect the actual definition and code.
-   Report:
-   - Skill name.
-   - Absolute definition and implementation paths.
-   - Slash command or other invocation method.
-   - Whether it is registered.
-   - Whether availability in the running agent is verified or unknown.
-   - Existing capabilities: scalar lookup, full-year conversion,
-     20D/60D-to-10D conversion, and spreadsheet processing.
-   - Which scalar workbook and data paths it currently uses.
+C:\Users\ak54743\Downloads\CheifOfAgents\hz_ccr_agents-knowledge_retrieval_subagent\Data\ts\20251205 MPOR Scalar Summary V8.xlsx
 
-The downloaded data is under:
-C:\Users\ak54743\Downloads\GCM_GML_OOD_notebook_runs
+Confirm that this destination still matches the active connector's
+resolution of:
+@data/ts/20251205 MPOR Scalar Summary V8.xlsx
 
-Use the exact Excel and PDF paths you have already verified when
-comparing them with the skill's configured inputs.
+Create the ts directory if necessary. Preserve the source workbook
+and the existing copy under Data\time_series\mpor_scalar.
 
-Return a compact table, followed by:
-- Which existing implementation we should reuse.
-- What is missing.
-- The smallest next implementation step.
+If the destination unexpectedly already exists:
+- If identical to the supplied source, reuse it.
+- If different, report the difference without overwriting it.
 
-If nothing is found, list the locations searched and any access
-limitations. A folder named mpor_demo alone is not proof of a
-registered skill.
+2. Verify that the destination file's SHA-256 matches the supplied
+source. Report both resolved paths and the verification result.
 
-Do not create a notebook, export tables, modify code, register a new
-skill or restart the application during this inspection.
+3. Invoke the existing registered /mpor-scale command through the
+normal CCR execution route for this request:
+
+"Look up the Germany equity downward 10-business-day MPOR scalar.
+Return the scalar only, with the source worksheet and cell."
+
+Leave the shock argument empty. Do not insert the -40% example.
+
+Use the supported table-operation connector route already used by
+the application. Do not change connector permissions or expose the
+Excel reader through the generic tool endpoint.
+
+4. Return a short result in chat:
+- Whether the registered command actually completed.
+- The workbook path used.
+- Matched factor and direction.
+- Source worksheet and cell.
+- Stored scalar and displayed percentage.
+- Any exact execution error.
+
+Earlier evidence was:
+Equity Scalars Doc!H17
+Stored scalar: 0.336888286454383
+Displayed percentage: 34%
+
+Read the actual workbook and compare with that evidence. Do not
+substitute these expected values if the runtime lookup fails.
+
+Scope this step to the data-location fix and one lookup.
+Keep the existing calculation code and skill definition unchanged.
+Do not add another skill or the 20D/60D extension yet.
+If execution fails, report the specific failure without repeated retries.
