@@ -1,57 +1,115 @@
-The inspection is complete. Proceed with the smallest implementation
-step: restore workbook access for the existing /mpor-scale skill.
+The workbook-access fix and runtime scalar lookup succeeded.
 
-1. Copy the exact supplied workbook from:
+Now extend the EXISTING registered /mpor-scale skill to support
+conversion between source and target horizons. Implement this in
+the existing calculation tool and skill definition.
 
-C:\Users\ak54743\Downloads\GCM_GML_OOD_notebook_runs\OneDrive_2_12-14-2026\20251205 MPOR Scalar Summary V8.xlsx
+Keep the connector-resolved workbook path that you have just verified.
+Do not reconstruct the earlier absolute path with its spelling error.
 
-to the location already expected by the skill:
+SCOPE
+Support one input shock at a time. Use the existing deterministic
+Python calculation and the supplied MPOR reference workbook.
 
-C:\Users\ak54743\Downloads\CheifOfAgents\hz_ccr_agents-knowledge_retrieval_subagent\Data\ts\20251205 MPOR Scalar Summary V8.xlsx
+1. INPUTS AND CALCULATION
 
-Confirm that this destination still matches the active connector's
-resolution of:
-@data/ts/20251205 MPOR Scalar Summary V8.xlsx
+Add an explicit source_horizon argument. Retain the existing horizon
+argument as the target horizon for compatibility.
 
-Create the ts directory if necessary. Preserve the source workbook
-and the existing copy under Data\time_series\mpor_scalar.
+Calculate:
+target_shock = input_shock * target_scalar / source_scalar
 
-If the destination unexpectedly already exists:
-- If identical to the supplied source, reuse it.
-- If different, report the difference without overwriting it.
+Retrieve both scalars for the same applicable factor, direction and
+reference version. Use actual horizon headers and full stored precision.
 
-2. Verify that the destination file's SHA-256 matches the supplied
-source. Report both resolved paths and the verification result.
+Preserve existing scalar-only requests and full-year conversion.
+For the established full-year normalization, retain the existing
+1Y basis and explicitly identify it in the result.
 
-3. Invoke the existing registered /mpor-scale command through the
-normal CCR execution route for this request:
+For shocks extracted from spreadsheets, determine the source horizon
+from explicit input metadata or the exercise rules below. If it is
+unresolved or conflicting, return needs_input.
 
-"Look up the Germany equity downward 10-business-day MPOR scalar.
-Return the scalar only, with the source worksheet and cell."
+A curve column labelled 1Y or 5Y is an instrument tenor, not the
+shock's source horizon.
 
-Leave the shock argument empty. Do not insert the -40% example.
+2. VICTOR'S BUSINESS RULES
 
-Use the supported table-operation connector route already used by
-the application. Do not change connector permissions or expose the
-Excel reader through the generic tool endpoint.
+Source: Victor's 10 December 2026 email,
+"RE: CCAR DSD 2027 Credit Shocks", containing the table
+"2026 Liquidity Horizon".
 
-4. Return a short result in chat:
-- Whether the registered command actually completed.
-- The workbook path used.
-- Matched factor and direction.
-- Source worksheet and cell.
-- Stored scalar and displayed percentage.
-- Any exact execution error.
+For this exercise, one month means 20 business days and three months
+means 60 business days. The target is 10 business days.
 
-Earlier evidence was:
-Equity Scalars Doc!H17
-Stored scalar: 0.336888286454383
-Displayed percentage: 34%
+20D source horizon:
+Agencies; Commodities; Foreign Exchange Rates; Interest Rates;
+Public Equity; Public Equity Dividends; Sovereign Credit.
 
-Read the actual workbook and compare with that evidence. Do not
-substitute these expected values if the runtime lookup fails.
+60D source horizon:
+Corporate Credit; Municipal Credit; Other Fair Value Assets;
+Securitized Products.
 
-Scope this step to the data-location fix and one lookup.
-Keep the existing calculation code and skill definition unchanged.
-Do not add another skill or the 20D/60D extension yet.
-If execution fails, report the specific failure without repeated retries.
+Scope this mapping to this exercise. Do not apply it as a universal
+default for every scenario. Do not classify all credit rows as 60D.
+An unresolved asset-class mapping requires clarification.
+
+3. UNITS AND OUTPUT
+
+Handle relative percentage shocks and absolute basis-point shocks
+explicitly. Preserve the input unit and avoid double percentage
+conversion.
+
+Never use -40% as a default input. That was a hypothetical earlier test.
+
+Return:
+- Factor and direction.
+- Input shock, unit and its source.
+- Source and target horizons.
+- Both scalar values and their workbook sheet/cell references.
+- Applied ratio.
+- Converted shock.
+
+Missing or invalid scalars, including a zero denominator, must return
+a clear unavailable/error result. Do not silently substitute zero or
+interpolate unsupported horizons.
+
+4. CHECK ONE REAL WORKBOOK CASE
+
+Read:
+C:\Users\ak54743\Downloads\GCM_GML_OOD_notebook_runs\Scaled shocks.xlsx
+
+Inspect Defl IR!AB19 and the complete row/header context.
+A previously observed formula was:
+=IF(N(AA19)=0,0,P19*Z19/AA19)
+
+Verify the actual formula, factor, input shock, unit, tenor and
+embedded scalars. For this interest-rate exercise, the source horizon
+is 20D and the target horizon is 10D.
+
+Independently reproduce the worksheet arithmetic, then trace the
+applicable source and target scalars to the MPOR reference workbook.
+
+Distinguish:
+- Reproducing the arithmetic using embedded worksheet scalars.
+- Verifying the mapping to the reference workbook.
+- Running the new conversion through the registered CCR skill.
+
+If embedded scalars differ in precision or value from the reference,
+show the difference. Do not alter reference values to force a match.
+Do not report a mapping as verified when it remains ambiguous.
+
+5. FOCUSED VERIFICATION
+
+Preserve the existing full-year tests. Add focused checks for:
+- 20D-to-10D and 60D-to-10D ratio calculations.
+- Equal source and target horizons preserving the input.
+- Percentage versus basis-point handling.
+- Missing or zero source scalars.
+
+Run the sourced workbook case through the normal CCR route after
+loading the updated implementation.
+
+Return a short implementation summary, the focused test results,
+the real-case result and any specific unresolved mapping.
+Keep original source workbooks unchanged.
