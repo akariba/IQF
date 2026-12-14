@@ -1,185 +1,114 @@
-Perform a complete data reconciliation and deduplication
-of the Shock Calibration and MPOR source files.
+Continue from the completed reconciliation.
 
-WORKING DIRECTORY
+PHASE 2 — DATA CONFLICT INVESTIGATION AND
+CANONICAL DATASET PREPARATION
 
-C:\Users\ak54743\Downloads\CheifOfAgents\hz_ccr_agents-knowledge_retrieveral_subagent\Data\ts
+The previous reconciliation identified:
 
-Verify the exact directory against the active @data/ts
-connector configuration before proceeding.
+- 9 content-equivalent workbook groups
+- 84,867 identical observations
+- 9,845 conflicting observations
+- 4 error-bearing workbooks
 
-Execute the following tasks. Do not stop at producing a plan.
+Investigate these findings using the existing
+reconciliation reports and original source files.
 
-1. INVENTORY ALL FILES
+1. WORKBOOK DUPLICATES
 
-Recursively inspect the directory, including existing
-subdirectories and compressed archives.
+List all nine equivalent workbook groups.
 
-Record:
-- Filename and full path
-- File type and size
-- Last modification date
-- SHA-256 checksum
-- Source archive, where applicable
+For each group show:
+- Filenames and locations
+- Source archive
+- Equivalent and differing content
+- Recommended canonical workbook
+- Reason for selection
 
-2. EXTRACT COMPRESSED FILES
+Determine whether duplicate counts arise from comparing
+the extracted archives against existing files.
 
-Extract the following archives into separate temporary
-staging directories outside the active data directory:
+2. INVESTIGATE ALL 9,845 CONFLICTS
 
-- OneDrive_1_12-14-2026.zip
-- OneDrive_2_12-14-2026.zip
+Break down conflicts by:
 
-Inspect any nested ZIP archives.
+- Source workbook and worksheet
+- Risk-factor family
+- Instrument or ticker
+- Currency
+- Tenor
+- Observation date
+- Field and quote convention
+- Original and alternative values
+- Absolute and relative difference where meaningful
 
-Validate archive integrity and prevent unsafe extraction
-paths. Do not overwrite existing files.
+Verify the business keys used in the original comparison.
 
-Preserve the original ZIP archives in a recoverable
-archive location outside the active input directory.
+Determine whether conflicts arise from:
+- Incorrect matching keys
+- Different instruments
+- Different market data providers
+- Different historical snapshots
+- Different units or quotation conventions
+- Rounding differences
+- Genuine contradictory market observations
 
-3. REMOVE DUPLICATES FROM THE ACTIVE DATASET
+Show representative examples from every category.
 
-Perform three levels of reconciliation.
+3. INVESTIGATE EXCEL ERRORS
 
-A. Exact file duplicates
-- Compare SHA-256 checksums regardless of filename.
-- Retain one canonical copy.
-- Prefer the existing working reference file where identical.
+Identify the four affected workbooks.
 
-B. Excel content duplicates
-- Compare workbook sheet names, populated cells, formulas,
-  cached values, headers and data dimensions.
-- Identify workbooks containing identical underlying data
-  despite different filenames, formatting or metadata.
-- Distinguish exact duplicates from different versions.
-- Do not automatically discard conflicting versions.
+Report the worksheet, cell, error type, frequency,
+affected risk factors and historical coverage.
 
-C. Observation-level duplicates
-- Check duplicated dates, instruments, currencies, indices,
-  tenors and risk-factor observations.
-- Identify overlapping historical datasets across files.
-- Distinguish identical observations from conflicting values.
-- Determine appropriate business keys from the actual schema.
-- Never deduplicate using the date alone.
+Determine whether errors affect usable calibration data
+or only supplementary calculations.
 
-Pay particular attention to:
+4. BUILD A CLEAN CANONICAL DATASET
 
-- EM_Ccies_Rates_Forward_part1.xlsx
-- EM_Ccies_Rates_Forward_part2.xlsx
-- EM_Ccies_Rates_Forward_part3.xlsx
-- EM_Ccies_Rates_Forward_part4.xlsx
-- Emerging_Market_Main_Stock_Indices.xlsx
-- Developed_Market_Main_Stock_Indices.xlsx
-- Currency_HP_New2.xlsx
-- IR .xlsx
-- Scaled shocks.xlsx
-- 20251205 MPOR Scalar Summary V8.xlsx
-- 229495 MPOR Scalar MDDT V1.9.pdf
-- CCR BAU Scenario Shocks Summary Nov 30 2026.pptx
+Create a separate curated dataset using Parquet and
+DuckDB where supported by the existing environment.
 
-Do not assume the four numbered files are duplicates.
-They may contain complementary datasets.
+- Preserve original files unchanged.
+- Include unique data recovered from both ZIP archives.
+- Deduplicate genuinely identical observations.
+- Preserve source-to-observation lineage.
+- Exclude unresolved conflicting observations from
+  calibration-ready data and retain them separately.
+- Do not arbitrarily choose between conflicting values.
+- Do not forward-fill, interpolate or replace errors
+  with zero.
 
-4. PERFORM DATA QUALITY ASSESSMENT
+5. PRODUCE A DATA READINESS MATRIX
 
-For every Excel workbook, identify:
+For each risk-factor family report:
 
-- Business purpose
-- Worksheet names
-- Actual populated data dimensions
-- Risk-factor families
-- Instruments, countries and currencies
-- Available tenors
-- Historical start and end dates
+- Available instruments
+- Historical start/end dates
 - Observation frequency
-- Missing values
+- Valid observations
 - Duplicate observations
-- Conflicting observations
-- Excel errors and unavailable formula results
-- Units and quotation conventions
-- Potential suitability for shock calibration
+- Missing observations
+- Unresolved conflicts
+- Readiness for historical shock calibration
 
-Do not execute macros or refresh external connections.
+Classify each dataset as:
+READY / PARTIALLY READY / BLOCKED
 
-5. ORGANISE THE CLEAN DATASET
+6. RECONCILE THE FINAL COUNTS
 
-Classify the files logically into:
+Demonstrate that every original observation is
+accounted for, with no silent data loss.
 
-- MPOR scalar reference data
-- Methodology documentation
-- Historical equity indices
-- Historical FX data
-- Historical interest rates and forwards
-- Scenario shocks
-- Reference calculations and validation
-- Unclassified or unresolved files
+Verify that the curated dataset contains no repeated
+business keys or unresolved conflicting values among
+calibration-ready records.
 
-Preserve all existing paths required by working skills.
-In particular, do not break the existing /mpor-scale
-workbook lookup.
+Return a concise executive summary and detailed
+supporting reports.
 
-Move confirmed redundant copies into a recoverable
-quarantine location outside the active data directory.
+Do not modify the existing MPOR skill.
+Do not deploy to the team agent.
+Do not start calculating VaR or ES yet.
 
-Do not permanently delete any original file.
-Do not modify original workbook contents.
-
-Create a canonical data manifest identifying which files
-future skills should consume.
-
-Ensure rerunning this process does not create duplicates.
-
-6. PRODUCE RECONCILIATION REPORTS
-
-Create a separate versioned output directory outside
-the active input directory containing:
-
-- data_inventory.xlsx
-- duplicate_reconciliation.xlsx
-- data_quality_report.xlsx
-- historical_coverage.xlsx
-- canonical_data_manifest.json
-- reconciliation_summary.md
-- rollback_manifest.json
-
-Include original-to-final path mappings and checksums.
-
-7. VERIFY COMPLETION
-
-Report:
-
-- Total files before extraction
-- Total archive members extracted
-- Total unique files retained
-- Exact duplicates identified
-- Content-equivalent workbooks identified
-- Conflicting versions requiring review
-- Duplicate historical observations
-- Missing or incomplete datasets
-- Final canonical file locations
-- Confirmation that no exact duplicate files remain
-  in the active dataset, or list any justified exceptions
-
-Reconcile all file counts and account for every input.
-
-Finally, rerun the existing /mpor-scale Germany equity
-downward 10D scalar-only lookup to confirm that the
-working skill remains operational.
-
-The previously observed reference is:
-
-Equity Scalars Doc!H17
-0.336888286454383
-
-Do not hardcode this result.
-
-SCOPE
-
-Work locally only.
-Do not modify the team deployment.
-Do not change existing skill implementations.
-Do not upload data externally.
-Do not start developing additional skills yet.
-
-Complete the reconciliation and return the evidence.
+Complete the investigation and dataset preparation.
