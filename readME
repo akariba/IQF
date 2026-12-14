@@ -1,35 +1,48 @@
-Read and execute the following instruction in full:
+Focus exclusively on Shock Calibration.
 
-C:\Users\ak54743\Downloads\CCR-Team-Skills-Test.md
+Perform a complete read-only inventory of all existing
+shock calibration capabilities across:
 
-Also consult the two previous reconciliation prompts
-referenced inside it.
+- Local CCR Agent.
+- Shared workspace skills.
+- Personal skills.
+- Both previous Shock Calibration Studio projects.
+- The currently connected CCR Agent runtime.
 
-This is our current priority.
+Include registered skills, background skills, Python
+calculation engines and analytical functions.
 
-I want both /mpor-scale and /scenario-expansion working
-inside the existing TEAM CCR Agent, with high-quality
-quantitative analysis and professional data presentation.
+Specifically investigate:
 
-Preserve the existing light-blue CCR Agent interface.
+1. MPOR scaling.
+2. Scenario expansion.
+3. Shock calibration data access.
+4. Historical market data extraction.
+5. Risk-factor identification and mapping.
+6. Historical distributions and percentile calculations.
+7. Value at Risk and Expected Shortfall.
+8. Scenario comparison and reconciliation.
+9. Regression, PCA and credit expansion.
+10. Charts, visualisation and analytical reporting.
 
-Our shared project location is:
+For each capability identify:
+- Actual name and file location.
+- What it calculates.
+- Mathematical methodology.
+- Available data sources.
+- Whether it works independently.
+- Whether it is accessible from the chatbot.
+- Exact command or example question.
+- Potential for reuse in our current skills.
+- Missing functionality.
 
-\\RUTVNASCTI0653\fs_CCR_Agent\projects\Credit Shocks
+Also establish which backend the desktop connector
+on port 8777 currently uses.
 
-Additional shared reference data is available at:
+Explain why scenario-expansion worked in a fresh
+session and whether other colleagues can access it.
 
-\\RUTVNASCTI0653\fs_CCR_Agent\data
+Do not modify, create, delete or move anything.
 
-Verify both locations before proceeding.
-
-Protect existing files, existing skills, shared data,
-colleagues' work and my working local implementation.
-
-Make only necessary, additive and reversible changes.
-
-Proceed through implementation, integration and actual
-team-agent testing wherever safely possible.
-
-When finished, tell me exactly how to open the team agent
-and give me the commands to test both skills personally.
+Return one consolidated capability matrix and identify
+the remaining gaps.
