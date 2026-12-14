@@ -1,260 +1,57 @@
-IMPLEMENT /mpor-scale INSIDE THE EXISTING CCR AGENT
+Continue the MPOR skill preparation.
 
-You did not attend Victor’s meeting. The information below transfers the relevant instructions from that discussion and the findings from our subsequent file checks.
+Scaled shocks.xlsx is present directly in:
+Downloads\GCM_GML_OOD_notebook_runs
 
-Treat the meeting instructions as the business requirements. Independently verify the workbook structure, values and document references using the actual files available to you. Clearly distinguish:
-- Instructions transferred from the meeting.
-- Facts you verify in the files.
-- Anything that remains unresolved.
+Resolve the actual absolute path on this workstation.
 
-The deliverable is a working, flexible /mpor-scale command inside the CCR agent’s chat. Make the necessary scoped implementation and registration changes, then test the command. Do not stop after producing a plan or another standalone calculation.
+Perform one small, read-only verification and return the result in chat.
+Do not change code or the source workbooks yet.
 
+1. Open Scaled shocks.xlsx and inspect the worksheet "Defl IR",
+   particularly cell AB19.
 
-1. BUSINESS KNOWLEDGE TRANSFER FROM VICTOR’S MEETING
+   A previous screenshot showed this formula:
+   =IF(N(AA19)=0,0,P19*Z19/AA19)
 
-WHAT THE MPOR STEP DOES
+   Verify what the actual file contains. Do not assume the screenshot
+   is a complete specification.
 
-Victor demonstrated applying an existing ERM scalar to a full-year scenario shock:
+2. Identify and report:
+   - The exact risk factor represented by row 19.
+   - The input shock cell, stored value and unit.
+   - The meaning of the input column's tenor.
+   - The source and target shock horizons.
+   - The source and target scalar cells and stored values.
+   - The existing calculated output.
 
-target-horizon shock = full-year scenario shock × matching scalar
+   Victor described interest-rate shocks in this exercise as having
+   a 20-business-day source horizon, converted to 10 business days.
+   A column labelled 1Y may represent a curve tenor, not a one-year
+   shock horizon. Verify the headers and report any conflicting evidence.
 
-The appropriate scalar depends on the asset/risk factor, direction and target horizon.
+3. Independently calculate:
+   target_shock = input_shock * target_scalar / source_scalar
 
-The summary Excel workbook contains the numerical scalars to consume. The methodology PDF explains the underlying method. For this stage, Victor wanted us to use the supplied factors, rather than independently recalibrate the ERM scalar model.
+   Use stored precision, preserve units, and compare the result with
+   the existing worksheet output.
 
-He demonstrated ten-day scaling and mentioned that other horizons, such as twenty days, may also be needed. Make the target horizon selectable from the horizons actually supported by the workbook.
+4. Trace both scalar values to:
+   20251205 MPOR Scalar Summary V8.xlsx
 
-In the examples discussed, ten-day scenario tables were associated with margined portfolios and full-year tables with unmargined portfolios. Do not turn that example into a universal policy rule. This command should accept an explicit target horizon.
+   Report the matched sheet, factor, direction and cells. If the mapping
+   cannot be established, distinguish:
+   - arithmetic reproduced;
+   - reference mapping unresolved.
 
-EQUITY EXAMPLE
+   Do not select a mapping merely because its number is similar.
 
-Victor demonstrated Germany on the equity-scalar worksheet:
-- Germany was on row 17.
-- The ten-day column was H.
-- The displayed scalar was 34%.
-- He described applying it to a negative, full-year equity shock.
+5. Report whether an existing registered CCR MPOR skill can perform
+   this operation, and whether its execution process can read these files.
 
-These coordinates and displayed figures are reference observations to verify, not values to hardcode.
+Return a compact table showing:
+input → horizons → scalars → calculation → result → comparison.
 
-The worksheet may not explicitly label that table “sell-off” or “downward.” The interpretation of the demonstrated Germany row as a downward-shock example comes from Victor’s explanation. Record that distinction honestly.
-
-FX EXAMPLE
-
-Victor then moved to the FX-scalar worksheet:
-- He pointed to column G for the ten-day horizon on that worksheet.
-- For depreciation/negative shocks, he used the descending table.
-- For appreciation/positive shocks, he used the ascending table.
-
-This direction rule must be interpreted using the source’s FX quotation convention. Verify the workbook labels and relevant documentation before mapping signs to tables. Do not silently invert a currency quotation.
-
-Column H therefore does not universally mean ten days. Locate the requested horizon from the headers on the selected worksheet.
-
-SCENARIO INPUT VERSUS HISTORICAL REFERENCE RETURN
-
-The input to this calculation is the full-year SCENARIO shock supplied by the user or explicitly selected from an identified scenario source.
-
-A “1Y Return” column inside the scalar workbook is not automatically that scenario input. Never substitute it silently for the shock supplied by the user.
-
-VERSION STATUS
-
-Use the supplied workbook snapshot and report its identity. Victor intended to confirm the latest version with ERM. Do not describe the supplied file as the latest approved version unless the files provide that evidence.
-
-LATER WORK DISCUSSED IN THE MEETING
-
-Victor also discussed:
-- Historical-data availability, checking HDS first.
-- Other data sources where necessary.
-- Historical shock calculations, including 99% ES.
-- Regression-based expansion from selected factors to more granular factors.
-
-Those are separate subsequent capabilities. This implementation is the existing-scalar lookup and application step. It does not require live APIs, ES estimation or regression expansion.
-
-
-2. DATA AVAILABLE TO YOU
-
-Use the existing source directory ending in:
-
-fs_CCR_Agent\data\ts
-
-Resolve its full path from the current environment/configuration.
-
-Files:
-- 20251205 MPOR Scalar Summary V8.xlsx
-- 229495 MPOR Scalar MDDT V1.9.pdf
-- CCR BAU Scenario Shocks Summary Nov 30 2026.pptx
-- Emerging_Market_Main_Stock_Indices.xlsx
-
-The MPOR workbook is the numerical source for this command.
-The PDF is the supporting methodology reference.
-The presentation contains scenario examples.
-The historical-data workbook belongs to the later historical-calibration workstream.
-
-Keep the source files unchanged. Do not silently select older datasets from neighbouring folders.
-
-
-3. PRIOR FINDINGS — VERIFY THESE AGAINST THE FILES
-
-GERMANY EQUITY
-
-Previous inspection reported:
-- Worksheet: Equity Scalars Doc
-- Country: Germany
-- Ten-day cell: H17
-- Header: 10D Return % of 1Y
-- Stored multiplier: 0.336888286454383
-- Excel display: 34%
-
-A hypothetical full-year shock of -40% should therefore produce:
-
--0.40 × 0.336888286454383
-= approximately -0.1347553145817532
-= approximately -13.47553145817532%
-= -13.48% when displayed to two percentage decimal places.
-
-The -40% input is hypothetical. It was not extracted from the presentation.
-
-The historical 1Y return in the Germany row was approximately -58.0068%. Do not use that as the default scenario shock.
-
-GBP FX
-
-Previous inspection reported:
-- Worksheet: FX Scalars LCY-USD Doc
-- Factor: FXSP.GBP.USD
-- Section: Descending
-- Ten-day cell: G79
-- Stored multiplier reported: 0.337406453
-
-The presentation’s 2008 historical GBP example was reported as:
-- Slide 4, full-year shock: (26), meaning -26%.
-- Slide 2, ten-day shock: (7), meaning -7%.
-- A footnote identified negative FX shocks as local-currency depreciation.
-
-Applying the reported workbook scalar gives:
-
--0.26 × 0.337406453
-= -0.08772567778
-= -8.772567778%.
-
-This does not reconcile to the presentation’s -7%. The cause remains unresolved.
-
-Verify the source labels, column headers, direction and stored value. Do not adjust the multiplier to force agreement, derive a replacement scalar from 7/26, or select a convenient neighbouring cell.
-
-This unresolved presentation comparison does not prevent implementing a command that accurately applies the supplied workbook scalar. It does prevent claiming that this example reproduces the published presentation result.
-
-A previous attempt also found no clearly matched Germany-specific full-year/ten-day pair in the presentation. Do not substitute a generic developed-markets row for Germany without an explicit mapping.
-
-
-4. IMPLEMENT A FLEXIBLE USER-FACING COMMAND
-
-Requested command:
-
-/mpor-scale
-
-Find the actual CCR agent application, runtime, tool/skill system and command registry. Follow an existing working command’s integration pattern.
-
-The command must be callable in the CCR agent’s chat, not only in the VS Code assistant.
-
-Initially support:
-- Equity-price scalars.
-- FX-spot scalars.
-
-Expose the factors, directions and horizons that you can reliably map from the actual workbook. Germany and GBP are verification examples, not the only permitted factors.
-
-Keep the source horizon fixed at one year for this implementation.
-
-Inputs:
-- asset
-- factor
-- direction
-- horizon
-- optional shock
-
-Examples:
-
-/mpor-scale asset=equity factor=Germany direction=down horizon=10D shock=-40%
-
-/mpor-scale asset=fx factor=GBP direction=depreciation horizon=10D shock=-26%
-
-/mpor-scale asset=equity factor=Germany direction=down horizon=20D
-
-The last example should return a scalar lookup without performing a shock calculation, because no input shock was supplied.
-
-Use the application’s existing argument conventions if needed.
-
-When the command is entered without parameters, show a short explanation, supported input choices and one usable example.
-
-If a selection is ambiguous or unavailable, return the actual supported choices and ask for the missing selection. Do not silently substitute another factor, direction or horizon.
-
-
-5. CALCULATION AND SOURCE-HANDLING REQUIREMENTS
-
-Use deterministic code for workbook mapping, scalar selection and multiplication. The language model should interpret the request and explain the tool’s result.
-
-Inspect the real worksheet structure, including merged headers and table boundaries. Build stable mappings/parsers from that structure.
-
-Use the underlying stored scalar precision:
-- A numeric value of 0.34 formatted as 34% is already a multiplier of 0.34.
-- Do not divide it by 100 again.
-- Do not calculate from a rounded display value.
-- Handle percentage strings explicitly.
-- Detect missing or unusable formula caches.
-
-Parse supplied shocks with explicit units. For example:
--40% = -0.40
-
-Preserve the sign.
-
-Do not invent interpolation, square-root-of-time scaling, reciprocal horizon conversions or missing multipliers.
-
-Return a clear unsupported-case message when the requested calculation is not established by the available mappings.
-
-
-6. DISPLAY THE RESULT CLEARLY IN THE CCR AGENT
-
-For a calculation request, show:
-
-- Factor and direction.
-- Horizon: 1Y → requested horizon.
-- Supplied full-year shock.
-- Selected scalar.
-- Calculated target-horizon shock, prominently displayed.
-- The multiplication used.
-- Source workbook, worksheet, cell and matched horizon header.
-
-For a lookup request, show the selected scalar and the same source information.
-
-Retain full precision internally. Round the displayed result percentage to two decimal places.
-
-Avoid incorrect equalities between independently rounded values. For example, -0.13 is not equal to -13.48%.
-
-The output should let me show Victor the exact workbook value selected and how it was applied. A concise chat card or Markdown table using the existing interface is sufficient.
-
-
-7. VERIFY DELIVERY THROUGH THE CCR AGENT
-
-Confirm workbook access from the agent’s actual execution runtime. Access from VS Code alone does not establish access from a separate agent worker.
-
-The current application has shown a slow-network-share warning. Use bounded reads and a clear failure message if access fails. Do not start endless retries or silently switch source files.
-
-Run:
-- The Germany ten-day calculation.
-- The GBP ten-day calculation.
-- A lookup for another supported horizon to confirm the selection is flexible.
-
-Read the actual workbook values during these checks. If they differ from the prior observations above, report the verified values and investigate the difference rather than forcing the earlier result.
-
-Test the registered command through the CCR agent’s dispatch path. Exercise the running chat interface if available.
-
-If only dispatch-level testing is possible, say that UI verification remains outstanding. Do not claim the command is live based only on a standalone Python test or the existence of a skill Markdown file.
-
-
-8. COMPLETION
-
-Finish with:
-- The implementation and registration changes made.
-- The exact command I can enter in the CCR agent.
-- The result actually obtained through the agent’s execution path.
-- Any required reload step for my running instance.
-- Any remaining integration blocker or unresolved source question.
-
-The earlier requests for read-only chat checks applied to the investigation stage. This is now an implementation request: make the necessary scoped changes, register the capability and verify it.
+If the source scalar is missing, non-numeric or zero, report that
+condition explicitly; do not describe the legacy formula's zero
+fallback as a successfully scaled shock.
