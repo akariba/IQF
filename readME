@@ -1,115 +1,185 @@
-The workbook-access fix and runtime scalar lookup succeeded.
+Perform a complete data reconciliation and deduplication
+of the Shock Calibration and MPOR source files.
 
-Now extend the EXISTING registered /mpor-scale skill to support
-conversion between source and target horizons. Implement this in
-the existing calculation tool and skill definition.
+WORKING DIRECTORY
 
-Keep the connector-resolved workbook path that you have just verified.
-Do not reconstruct the earlier absolute path with its spelling error.
+C:\Users\ak54743\Downloads\CheifOfAgents\hz_ccr_agents-knowledge_retrieveral_subagent\Data\ts
+
+Verify the exact directory against the active @data/ts
+connector configuration before proceeding.
+
+Execute the following tasks. Do not stop at producing a plan.
+
+1. INVENTORY ALL FILES
+
+Recursively inspect the directory, including existing
+subdirectories and compressed archives.
+
+Record:
+- Filename and full path
+- File type and size
+- Last modification date
+- SHA-256 checksum
+- Source archive, where applicable
+
+2. EXTRACT COMPRESSED FILES
+
+Extract the following archives into separate temporary
+staging directories outside the active data directory:
+
+- OneDrive_1_12-14-2026.zip
+- OneDrive_2_12-14-2026.zip
+
+Inspect any nested ZIP archives.
+
+Validate archive integrity and prevent unsafe extraction
+paths. Do not overwrite existing files.
+
+Preserve the original ZIP archives in a recoverable
+archive location outside the active input directory.
+
+3. REMOVE DUPLICATES FROM THE ACTIVE DATASET
+
+Perform three levels of reconciliation.
+
+A. Exact file duplicates
+- Compare SHA-256 checksums regardless of filename.
+- Retain one canonical copy.
+- Prefer the existing working reference file where identical.
+
+B. Excel content duplicates
+- Compare workbook sheet names, populated cells, formulas,
+  cached values, headers and data dimensions.
+- Identify workbooks containing identical underlying data
+  despite different filenames, formatting or metadata.
+- Distinguish exact duplicates from different versions.
+- Do not automatically discard conflicting versions.
+
+C. Observation-level duplicates
+- Check duplicated dates, instruments, currencies, indices,
+  tenors and risk-factor observations.
+- Identify overlapping historical datasets across files.
+- Distinguish identical observations from conflicting values.
+- Determine appropriate business keys from the actual schema.
+- Never deduplicate using the date alone.
+
+Pay particular attention to:
+
+- EM_Ccies_Rates_Forward_part1.xlsx
+- EM_Ccies_Rates_Forward_part2.xlsx
+- EM_Ccies_Rates_Forward_part3.xlsx
+- EM_Ccies_Rates_Forward_part4.xlsx
+- Emerging_Market_Main_Stock_Indices.xlsx
+- Developed_Market_Main_Stock_Indices.xlsx
+- Currency_HP_New2.xlsx
+- IR .xlsx
+- Scaled shocks.xlsx
+- 20251205 MPOR Scalar Summary V8.xlsx
+- 229495 MPOR Scalar MDDT V1.9.pdf
+- CCR BAU Scenario Shocks Summary Nov 30 2026.pptx
+
+Do not assume the four numbered files are duplicates.
+They may contain complementary datasets.
+
+4. PERFORM DATA QUALITY ASSESSMENT
+
+For every Excel workbook, identify:
+
+- Business purpose
+- Worksheet names
+- Actual populated data dimensions
+- Risk-factor families
+- Instruments, countries and currencies
+- Available tenors
+- Historical start and end dates
+- Observation frequency
+- Missing values
+- Duplicate observations
+- Conflicting observations
+- Excel errors and unavailable formula results
+- Units and quotation conventions
+- Potential suitability for shock calibration
+
+Do not execute macros or refresh external connections.
+
+5. ORGANISE THE CLEAN DATASET
+
+Classify the files logically into:
+
+- MPOR scalar reference data
+- Methodology documentation
+- Historical equity indices
+- Historical FX data
+- Historical interest rates and forwards
+- Scenario shocks
+- Reference calculations and validation
+- Unclassified or unresolved files
+
+Preserve all existing paths required by working skills.
+In particular, do not break the existing /mpor-scale
+workbook lookup.
+
+Move confirmed redundant copies into a recoverable
+quarantine location outside the active data directory.
+
+Do not permanently delete any original file.
+Do not modify original workbook contents.
+
+Create a canonical data manifest identifying which files
+future skills should consume.
+
+Ensure rerunning this process does not create duplicates.
+
+6. PRODUCE RECONCILIATION REPORTS
+
+Create a separate versioned output directory outside
+the active input directory containing:
+
+- data_inventory.xlsx
+- duplicate_reconciliation.xlsx
+- data_quality_report.xlsx
+- historical_coverage.xlsx
+- canonical_data_manifest.json
+- reconciliation_summary.md
+- rollback_manifest.json
+
+Include original-to-final path mappings and checksums.
+
+7. VERIFY COMPLETION
+
+Report:
+
+- Total files before extraction
+- Total archive members extracted
+- Total unique files retained
+- Exact duplicates identified
+- Content-equivalent workbooks identified
+- Conflicting versions requiring review
+- Duplicate historical observations
+- Missing or incomplete datasets
+- Final canonical file locations
+- Confirmation that no exact duplicate files remain
+  in the active dataset, or list any justified exceptions
+
+Reconcile all file counts and account for every input.
+
+Finally, rerun the existing /mpor-scale Germany equity
+downward 10D scalar-only lookup to confirm that the
+working skill remains operational.
+
+The previously observed reference is:
+
+Equity Scalars Doc!H17
+0.336888286454383
+
+Do not hardcode this result.
 
 SCOPE
-Support one input shock at a time. Use the existing deterministic
-Python calculation and the supplied MPOR reference workbook.
 
-1. INPUTS AND CALCULATION
+Work locally only.
+Do not modify the team deployment.
+Do not change existing skill implementations.
+Do not upload data externally.
+Do not start developing additional skills yet.
 
-Add an explicit source_horizon argument. Retain the existing horizon
-argument as the target horizon for compatibility.
-
-Calculate:
-target_shock = input_shock * target_scalar / source_scalar
-
-Retrieve both scalars for the same applicable factor, direction and
-reference version. Use actual horizon headers and full stored precision.
-
-Preserve existing scalar-only requests and full-year conversion.
-For the established full-year normalization, retain the existing
-1Y basis and explicitly identify it in the result.
-
-For shocks extracted from spreadsheets, determine the source horizon
-from explicit input metadata or the exercise rules below. If it is
-unresolved or conflicting, return needs_input.
-
-A curve column labelled 1Y or 5Y is an instrument tenor, not the
-shock's source horizon.
-
-2. VICTOR'S BUSINESS RULES
-
-Source: Victor's 10 December 2026 email,
-"RE: CCAR DSD 2027 Credit Shocks", containing the table
-"2026 Liquidity Horizon".
-
-For this exercise, one month means 20 business days and three months
-means 60 business days. The target is 10 business days.
-
-20D source horizon:
-Agencies; Commodities; Foreign Exchange Rates; Interest Rates;
-Public Equity; Public Equity Dividends; Sovereign Credit.
-
-60D source horizon:
-Corporate Credit; Municipal Credit; Other Fair Value Assets;
-Securitized Products.
-
-Scope this mapping to this exercise. Do not apply it as a universal
-default for every scenario. Do not classify all credit rows as 60D.
-An unresolved asset-class mapping requires clarification.
-
-3. UNITS AND OUTPUT
-
-Handle relative percentage shocks and absolute basis-point shocks
-explicitly. Preserve the input unit and avoid double percentage
-conversion.
-
-Never use -40% as a default input. That was a hypothetical earlier test.
-
-Return:
-- Factor and direction.
-- Input shock, unit and its source.
-- Source and target horizons.
-- Both scalar values and their workbook sheet/cell references.
-- Applied ratio.
-- Converted shock.
-
-Missing or invalid scalars, including a zero denominator, must return
-a clear unavailable/error result. Do not silently substitute zero or
-interpolate unsupported horizons.
-
-4. CHECK ONE REAL WORKBOOK CASE
-
-Read:
-C:\Users\ak54743\Downloads\GCM_GML_OOD_notebook_runs\Scaled shocks.xlsx
-
-Inspect Defl IR!AB19 and the complete row/header context.
-A previously observed formula was:
-=IF(N(AA19)=0,0,P19*Z19/AA19)
-
-Verify the actual formula, factor, input shock, unit, tenor and
-embedded scalars. For this interest-rate exercise, the source horizon
-is 20D and the target horizon is 10D.
-
-Independently reproduce the worksheet arithmetic, then trace the
-applicable source and target scalars to the MPOR reference workbook.
-
-Distinguish:
-- Reproducing the arithmetic using embedded worksheet scalars.
-- Verifying the mapping to the reference workbook.
-- Running the new conversion through the registered CCR skill.
-
-If embedded scalars differ in precision or value from the reference,
-show the difference. Do not alter reference values to force a match.
-Do not report a mapping as verified when it remains ambiguous.
-
-5. FOCUSED VERIFICATION
-
-Preserve the existing full-year tests. Add focused checks for:
-- 20D-to-10D and 60D-to-10D ratio calculations.
-- Equal source and target horizons preserving the input.
-- Percentage versus basis-point handling.
-- Missing or zero source scalars.
-
-Run the sourced workbook case through the normal CCR route after
-loading the updated implementation.
-
-Return a short implementation summary, the focused test results,
-the real-case result and any specific unresolved mapping.
-Keep original source workbooks unchanged.
+Complete the reconciliation and return the evidence.
