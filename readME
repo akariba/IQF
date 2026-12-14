@@ -1,51 +1,40 @@
-Before implementing anything, inspect the existing CCR agent and
-determine whether an MPOR scaling or shock-calibration skill has
-already been created.
+The next task is to inspect the existing CCR agent for an MPOR or
+shock-calibration skill.
 
-The confirmed data folder is:
+You have already checked the Excel and PDF. Now complete the skill
+inspection below. This is read-only; return the findings in chat.
+
+1. Locate the active CCR application, its configured skill directories,
+   command registry and relevant calculation handlers.
+
+2. Search the active project and configured skill locations for:
+   MPOR, mpor-scale, mpor_demo, scalar, shock calibration, German equity.
+
+3. For each relevant match, inspect the actual definition and code.
+   Report:
+   - Skill name.
+   - Absolute definition and implementation paths.
+   - Slash command or other invocation method.
+   - Whether it is registered.
+   - Whether availability in the running agent is verified or unknown.
+   - Existing capabilities: scalar lookup, full-year conversion,
+     20D/60D-to-10D conversion, and spreadsheet processing.
+   - Which scalar workbook and data paths it currently uses.
+
+The downloaded data is under:
 C:\Users\ak54743\Downloads\GCM_GML_OOD_notebook_runs
 
-This step is read-only. Return findings in chat. Do not create or
-modify skills, move files, change configuration or restart the agent.
+Use the exact Excel and PDF paths you have already verified when
+comparing them with the skill's configured inputs.
 
-1. Locate the CCR application in the current VS Code workspace and
-   identify its configured skill directories and command registry.
+Return a compact table, followed by:
+- Which existing implementation we should reuse.
+- What is missing.
+- The smallest next implementation step.
 
-2. Search those locations for:
-   - MPOR
-   - mpor-scale
-   - mpor_demo
-   - shock calibration
-   - scalar / scaling
-   - German equity
+If nothing is found, list the locations searched and any access
+limitations. A folder named mpor_demo alone is not proof of a
+registered skill.
 
-   Inspect relevant skill definitions, command registrations and
-   associated calculation code. Start with the active project and
-   its configured locations rather than searching the whole drive.
-
-3. For each relevant implementation, establish:
-   - Skill name and slash command, if any.
-   - Absolute paths to its definition and calculation code.
-   - Whether it is a prototype, a registered skill, or demonstrably
-     available in the currently running CCR agent.
-   - What it already supports: factor lookup, full-year scaling,
-     conversion between horizons such as 20D/60D to 10D, individual
-     requests or spreadsheet processing.
-   - Which input files and paths it currently uses.
-   - Whether it returns the source cells and calculation to the user.
-
-   Distinguish what the code establishes from anything you have
-   actually verified in the running agent. A folder or an old chat
-   conversation alone does not establish that a skill is active.
-
-4. Compare its configured input paths with the confirmed data folder
-   above. Report any mismatch without changing it.
-
-Return:
-A. A compact table of existing relevant skills, their paths,
-   registration status and supported operations.
-B. The best existing implementation to reuse or extend.
-C. The smallest next step needed to make it work with these files.
-
-If nothing is found, state which locations were searched and any
-access limitations. Stop after this report; do not implement yet.
+Do not create a notebook, export tables, modify code, register a new
+skill or restart the application during this inspection.
