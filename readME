@@ -1,50 +1,23 @@
-We are entering the final integration and user acceptance testing phase.
+Our objective is to deliver high-quality, fully functional
+quantitative analytical skills within the existing CCR Agent.
 
-Stop adding new features.
+Focus on calculation accuracy, methodology fidelity, data
+quality, explainability, reconciliation and user experience.
 
-My objective is to use both skills directly inside the existing
-main CCR Agent through its normal chatbot interface.
+Avoid project maturity labels, unnecessary infrastructure,
+formal release processes and separate demonstration applications.
 
-1. Complete the running test suite and report actual results.
+The two skills must work naturally inside the existing agent:
 
-2. Complete the real-data mathematical validation of scenario
-   expansion, including the EUR-to-DKK calculation if supported
-   by documented methodology and available parameters.
+1. /mpor-scale
+2. /scenario-expansion
 
-3. Verify that both commands are fully integrated into the
-   existing LOCAL main CCR Agent:
+Complete the implementation and mathematical verification.
+Make both skills available for my personal testing through
+the existing CCR chatbot.
 
-   /mpor-scale
-   /scenario-expansion
+Once I have tested them, we will integrate them into the
+shared main CCR Agent so colleagues can use them.
 
-4. Verify skill discovery, Python handler registration, tool
-   schemas, natural-language routing and data accessibility.
-
-5. Resolve any integration defects within this scope.
-
-6. Launch or refresh my existing local CCR Agent using its
-   supported launcher so I can personally test both skills
-   in the normal chatbot interface.
-
-7. Execute both skills through the actual agent runtime.
-   Direct Python tests alone are insufficient.
-
-8. Give me the exact URL to open and ten working prompts
-   that I can enter manually, covering both skills.
-
-9. Identify the exact files and dependencies required to
-   transfer both skills into the shared team CCR Agent.
-
-Preserve my working implementation and unrelated agent features.
-
-No separate demo application, new dashboard, database,
-DuckDB or additional analytical development.
-
-Do not publish to the shared team environment yet.
-I want to perform user acceptance testing first.
-
-Finish by telling me clearly:
-- Is MPOR ready for my testing?
-- Is Scenario Expansion ready for my testing?
-- Where do I open the agent?
-- What remains before team deployment?
+Maintain high engineering and quantitative standards throughout.
+Never sacrifice accuracy for apparent completeness.
