@@ -1,33 +1,50 @@
-Continue with the real-data validation.
+We are entering the final integration and user acceptance testing phase.
 
-My objective is a fully functional, reusable skill
-within the existing CCR Agent.
+Stop adding new features.
 
-Do not create a separate demo application, temporary
-calculation engine or standalone demonstration files.
+My objective is to use both skills directly inside the existing
+main CCR Agent through its normal chatbot interface.
 
-Execute the validation through the actual registered
-skills and their production-intended Python handlers.
+1. Complete the running test suite and report actual results.
 
-For the EUR-to-DKK example, show:
+2. Complete the real-data mathematical validation of scenario
+   expansion, including the EUR-to-DKK calculation if supported
+   by documented methodology and available parameters.
 
-1. Original EUR shock and source cell.
-2. Documented expansion methodology.
-3. Parameters and mathematical formula.
-4. Calculated DKK full-year shock.
-5. Applicable MPOR scalar and source cell.
-6. Calculated DKK 10-day shock.
-7. Independent workbook reference.
-8. Numerical difference and explanation.
+3. Verify that both commands are fully integrated into the
+   existing LOCAL main CCR Agent:
 
-Do not use the expected result as a calculation input.
+   /mpor-scale
+   /scenario-expansion
 
-Complete the test suite, verify source file integrity,
-and confirm that both skills are callable through
-the normal CCR Agent interface.
+4. Verify skill discovery, Python handler registration, tool
+   schemas, natural-language routing and data accessibility.
 
-Provide the exact user prompts I can use to test
-both skills myself.
+5. Resolve any integration defects within this scope.
 
-Continue until implementation and verification
-are complete, reporting any genuine blockers.
+6. Launch or refresh my existing local CCR Agent using its
+   supported launcher so I can personally test both skills
+   in the normal chatbot interface.
+
+7. Execute both skills through the actual agent runtime.
+   Direct Python tests alone are insufficient.
+
+8. Give me the exact URL to open and ten working prompts
+   that I can enter manually, covering both skills.
+
+9. Identify the exact files and dependencies required to
+   transfer both skills into the shared team CCR Agent.
+
+Preserve my working implementation and unrelated agent features.
+
+No separate demo application, new dashboard, database,
+DuckDB or additional analytical development.
+
+Do not publish to the shared team environment yet.
+I want to perform user acceptance testing first.
+
+Finish by telling me clearly:
+- Is MPOR ready for my testing?
+- Is Scenario Expansion ready for my testing?
+- Where do I open the agent?
+- What remains before team deployment?
