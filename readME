@@ -1,22 +1,33 @@
-Keep analysis_scripts.py unchanged. It is responsible
-for approval checks and should remain independent.
+Continue your implementation.
 
-If this is the implementation session, organise the
-new code into dedicated, modular Python files under
-app/helix_agent/, following the existing architecture.
+Ensure that the following assumptions are validated
+against the actual methodology documents:
 
-Reuse the existing mpor_scale.py implementation.
+- Driver and target tenor alignment
+- Cross-asset drivers with different units
+- Regression coefficient units and transformations
+- PCA tenor reconstruction
+- Missing driver treatment
+- Zero shock treatment
+- Prescribed versus expanded shocks
+- Order of scenario expansion and MPOR scaling
 
-Separate responsibilities for:
-- MPOR scalar calculations
-- Scenario expansion
-- Risk-factor mapping
-- Data validation
-- Workbook reading
-- Methodology and calculation explanations
+Do not impose generic mathematical assumptions where
+the documented model specifies different behaviour.
 
-Avoid creating duplicate implementations.
-Preserve existing registration and approval mechanisms.
+Do not infer the approved calculation order solely
+from whichever approach produces the closest match.
 
-If this is the reconciliation session, remain strictly
-read-only and do not create any files yet.
+Keep reference outputs independent from the
+calculation engine.
+
+When finished, demonstrate at least one real
+end-to-end scenario expansion with full mathematical
+calculations, parameter sources, intermediate results
+and reconciliation against the original workbook,
+provided the required model parameters are available.
+
+Clearly distinguish implemented mathematical models
+from generic calculation frameworks awaiting parameters.
+
+Continue with the existing assignment.
