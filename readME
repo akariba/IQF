@@ -1,46 +1,27 @@
-Stop the previous Phase 2 instructions.
+Complete the physical folder cleanup.
 
-I ONLY want to clean up the existing @data/ts folder.
+1. Locate all temporary extraction and staging folders
+   created during the previous reconciliation.
 
-Do not create DuckDB, Parquet, databases, analytical
-pipelines or additional reports.
+2. Verify that every extracted file is already represented
+   in the active Data/ts folder using SHA-256 checksums.
 
-Perform the following:
+3. Remove redundant extraction folders and duplicate
+   copies once verified. Use the Recycle Bin where supported.
 
-1. Use the existing reconciliation results and the
-   28 previously extracted archive members.
+4. Keep the two original ZIP archives as backups outside
+   the active Data/ts folder.
 
-2. Compare the extracted files against all existing
-   files inside @data/ts.
+5. Preserve all 21 unique active files, including files
+   with genuinely different contents.
 
-3. Copy any genuinely missing and unique source
-   files into @data/ts.
+6. Preserve any unique files and existing evidence
+   reports. Do not remove unrelated folders.
 
-4. Keep only one copy of each confirmed duplicate file.
+7. Do not create additional folders, databases,
+   reports or analytical pipelines.
 
-5. Move the two original ZIP archives and confirmed
-   redundant copies into a recoverable archive folder
-   OUTSIDE @data/ts.
+8. Confirm the final folder locations, number of
+   redundant folders removed and remaining file count.
 
-6. Preserve different versions where their contents
-   differ. Report them for my review.
-
-7. Do not modify Excel contents, remove observations,
-   merge workbooks or change any skill implementation.
-
-8. Preserve the existing working MPOR workbook and
-   its current location.
-
-9. Keep the existing folder structure flat.
-
-10. Verify the final folder and show me:
-    - Final list of filenames
-    - Number of files added
-    - Number of duplicates removed
-    - Number of ZIP files archived
-    - Any unresolved file conflicts
-
-Do not permanently delete anything.
-
-Execute the physical folder cleanup now.
-Do not proceed to any other development task.
+Execute the cleanup now.
