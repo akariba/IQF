@@ -1,33 +1,33 @@
-Continue your implementation.
+Continue with the real-data validation.
 
-Ensure that the following assumptions are validated
-against the actual methodology documents:
+My objective is a fully functional, reusable skill
+within the existing CCR Agent.
 
-- Driver and target tenor alignment
-- Cross-asset drivers with different units
-- Regression coefficient units and transformations
-- PCA tenor reconstruction
-- Missing driver treatment
-- Zero shock treatment
-- Prescribed versus expanded shocks
-- Order of scenario expansion and MPOR scaling
+Do not create a separate demo application, temporary
+calculation engine or standalone demonstration files.
 
-Do not impose generic mathematical assumptions where
-the documented model specifies different behaviour.
+Execute the validation through the actual registered
+skills and their production-intended Python handlers.
 
-Do not infer the approved calculation order solely
-from whichever approach produces the closest match.
+For the EUR-to-DKK example, show:
 
-Keep reference outputs independent from the
-calculation engine.
+1. Original EUR shock and source cell.
+2. Documented expansion methodology.
+3. Parameters and mathematical formula.
+4. Calculated DKK full-year shock.
+5. Applicable MPOR scalar and source cell.
+6. Calculated DKK 10-day shock.
+7. Independent workbook reference.
+8. Numerical difference and explanation.
 
-When finished, demonstrate at least one real
-end-to-end scenario expansion with full mathematical
-calculations, parameter sources, intermediate results
-and reconciliation against the original workbook,
-provided the required model parameters are available.
+Do not use the expected result as a calculation input.
 
-Clearly distinguish implemented mathematical models
-from generic calculation frameworks awaiting parameters.
+Complete the test suite, verify source file integrity,
+and confirm that both skills are callable through
+the normal CCR Agent interface.
 
-Continue with the existing assignment.
+Provide the exact user prompts I can use to test
+both skills myself.
+
+Continue until implementation and verification
+are complete, reporting any genuine blockers.
